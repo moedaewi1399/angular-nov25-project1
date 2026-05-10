@@ -1,0 +1,37 @@
+<div>
+     <nav>
+      <a routerLink="product-default" routerLinkActive="active">Product Default</a>
+    </nav>
+    <h3>Product List</h3>
+    <h3>Item Size: {{products().length}}</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Name</th>
+                <th>Code</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Product items will be dynamically inserted here -->
+
+             @for (product of products(); track product.productId;let idx = $index) {
+                 <tr>
+                <td>{{ product.productId }}</td>
+                <td>{{ product.productName }}</td>
+                <td>{{ product.code }}</td>
+                <td>
+                    <a [routerLink]="['product-detail', product.productId]">
+                    Product Detail
+                    </a>    
+                </td>
+            </tr>
+}
+            
+           
+        </tbody>
+    </table>
+    <router-outlet />
+</div>
+

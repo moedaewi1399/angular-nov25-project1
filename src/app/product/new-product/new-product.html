@@ -1,0 +1,35 @@
+<div>
+    <h3>New Product Create</h3>
+    <form [formGroup]="productForm" (ngSubmit)="submit()">
+  <div>
+    <label>Product Name:</label>
+    <input formControlName="productName" />
+    <div *ngIf="productForm.get('productName')?.invalid && productForm.get('productName')?.touched">
+      Product Name is required
+    </div>
+  </div>
+
+  <div>
+    <label>Code:</label>
+    <input formControlName="code" />
+    <div *ngIf="productForm.get('code')?.invalid && productForm.get('code')?.touched">
+      Code is required
+    </div>
+  </div>
+  <div>
+    <label>Category:</label>
+    <select formControlName="categoryId">
+      <option value="">-- Select Category --</option>
+      <option *ngFor="let cat of categories" [value]="cat.id">
+        {{ cat.name }}
+      </option>
+    </select>
+  </div>
+
+  <button type="submit" [disabled]="productForm.invalid">Save Product</button>
+</form>
+</div>
+<div>
+  <h3>Item List</h3>
+  <app-product-list></app-product-list>
+</div>

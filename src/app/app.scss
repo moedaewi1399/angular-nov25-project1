@@ -1,0 +1,20 @@
+input {
+  border: 1px solid #ccc;
+  padding: 6px;
+  border-radius: 4px;
+}
+
+input.dirty {
+  background-color: #fffbe6; /* light yellow for dirty */
+}
+
+input.invalid {
+  border-color: red;
+  background-color: #ffe6e6; /* light red for error */
+}
+
+.error {
+  color: red;
+  font-size: 0.85em;
+  margin-top: 2px;
+}
